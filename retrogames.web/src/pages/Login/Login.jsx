@@ -1,0 +1,56 @@
+import { useState } from 'react'
+import { Navigate } from 'react-router-dom'
+import { autenticacaoApi } from '../../api/servicos.js'
+import { obterMensagemErro } from '../../api/erros.js'
+import { Carregando, MensagemErro } from '../../components/MensagensEstado.jsx'
+
+export default function Login({ usuario, verificandoSessao, aoEntrar }) {
+  const [enviando, definirEnviando] = useState(false)
+  const [mensagem, definirMensagem] = useState(null)
+
+  async function entrar(evento) {
+    evento.preventDefault()
+    if (enviando) return
+
+    const campos = new FormData(evento.currentTarget)
+    definirMensagem(null)
+    definirEnviando(true)
+
+    try {
+      const usuarioLogado = await autenticacaoApi.login({
+        email: String(campos.get('email') ?? '').trim(),
+        senha: String(campos.get('senha') ?? ''),
+      })
+      aoEntrar(usuarioLogado)
+    } catch (erro) {
+      definirMensagem(obterMensagemErro(erro))
+    } finally {
+      definirEnviando(false)
+    }
+  }
+
+  if (usuario) return <Navigate to="/" replace />
+  if (verificandoSessao) return <Carregando mensagem="Verificando sessão..." />
+
+  return (
+    <section className="mx-auto" style={{ maxWidth: '26rem' }}>
+      <h1 className="mb-3">Entrar</h1>
+      {mensagem && <MensagemErro mensagem={mensagem} />}
+      <form onSubmit={entrar}>
+        <div className="mb-3">
+          <label className="form-label" htmlFor="login-email">E-mail</label>
+          <input className="form-control" id="login-email" name="email" type="email"
+            autoComplete="username" required />
+        </div>
+        <div className="mb-3">
+          <label className="form-label" htmlFor="login-senha">Senha</label>
+          <input className="form-control" id="login-senha" name="senha" type="password"
+            autoComplete="current-password" required />
+        </div>
+        <button className="btn btn-primary" type="submit" disabled={enviando}>
+          {enviando ? 'Entrando...' : 'Entrar'}
+        </button>
+      </form>
+    </section>
+  )
+}
