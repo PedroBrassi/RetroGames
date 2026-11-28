@@ -8,6 +8,20 @@ async function obterDados(caminho, configuracao) {
 export const jogoApi = {
   listar: (filtros, signal) => obterDados('/Jogo', { params: filtros, signal }),
   buscarPorId: (id, signal) => obterDados('/Jogo/' + encodeURIComponent(id), { signal }),
+
+  async inserir(dados) {
+    const { data: resposta } = await api.post('/Jogo', dados)
+    return resposta.data
+  },
+
+  async alterar(id, dados) {
+    const { data: resposta } = await api.put('/Jogo/' + encodeURIComponent(id), dados)
+    return resposta.data
+  },
+
+  async desativar(id) {
+    await api.delete('/Jogo/' + encodeURIComponent(id))
+  },
 }
 
 export const plataformaApi = {

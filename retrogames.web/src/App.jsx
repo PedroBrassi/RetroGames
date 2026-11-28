@@ -4,6 +4,8 @@ import { autenticacaoApi } from './api/servicos.js'
 import AreaAdministrativa from './components/AreaAdministrativa.jsx'
 import Layout from './components/Layout.jsx'
 import Plataformas from './pages/Admin/Plataformas.jsx'
+import Jogos from './pages/Admin/Jogos.jsx'
+import FormularioJogo from './pages/Admin/FormularioJogo.jsx'
 import Catalogo from './pages/Catalogo/Catalogo.jsx'
 import DetalheJogo from './pages/DetalheJogo/DetalheJogo.jsx'
 import Login from './pages/Login/Login.jsx'
@@ -49,6 +51,9 @@ export default function App() {
         }>
           <Route index element={<Navigate to="plataformas" replace />} />
           <Route path="plataformas" element={<Plataformas aoSessaoExpirada={() => definirUsuario(null)} />} />
+          <Route path="jogos" element={<Jogos aoSessaoExpirada={() => definirUsuario(null)} />} />
+          <Route path="jogos/novo" element={<FormularioJogo aoSessaoExpirada={() => definirUsuario(null)} />} />
+          <Route path="jogos/:id/editar" element={<FormularioJogo aoSessaoExpirada={() => definirUsuario(null)} />} />
         </Route>
         <Route path="*" element={<NaoEncontrada />} />
       </Route>

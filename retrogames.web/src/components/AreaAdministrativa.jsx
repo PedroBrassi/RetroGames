@@ -1,4 +1,4 @@
-import { Link, Navigate, Outlet } from 'react-router-dom'
+import { Link, NavLink, Navigate, Outlet } from 'react-router-dom'
 import { Carregando, MensagemErro } from './MensagensEstado.jsx'
 
 export default function AreaAdministrativa({ usuario, verificandoSessao }) {
@@ -15,5 +15,13 @@ export default function AreaAdministrativa({ usuario, verificandoSessao }) {
     )
   }
 
-  return <Outlet />
+  return (
+    <>
+      <nav aria-label="Administração" className="nav nav-pills gap-2 mb-4">
+        <NavLink className="nav-link" to="/admin/plataformas">Plataformas</NavLink>
+        <NavLink className="nav-link" to="/admin/jogos">Jogos</NavLink>
+      </nav>
+      <Outlet />
+    </>
+  )
 }
