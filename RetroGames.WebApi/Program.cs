@@ -3,6 +3,7 @@ using RetroGames.WebApi.Middlewares;
 using FluentValidation;
 using RetroGames.WebApi.Filters;
 using RetroGames.Services;
+using RetroGames.WebApi.Services;
 
 DotNetEnv.Env.TraversePath().Load();
 
@@ -17,6 +18,10 @@ if (string.IsNullOrWhiteSpace(connectionString))
 
 builder.Services.AddRepositorios(connectionString);
 builder.Services.AddServicosDeNegocio();
+builder.Services.AddAutenticacao(builder.Environment);
+builder.Services.AddAutorizacao();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IUsuarioAtualService, UsuarioAtualService>();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
 builder.Services
@@ -53,13 +58,15 @@ app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.MapOpenApi().AllowAnonymous();
     app.UseSwaggerUI(opcoes =>
     {
         opcoes.SwaggerEndpoint("/openapi/v1.json", "RetroGames v1");
     });
 }
 
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 
 app.Run();

@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RetroGames.Services;
 using RetroGames.WebApi.ApiModels;
+using RetroGames.WebApi.Configuration;
 using RetroGames.WebApi.Mappers;
 
 namespace RetroGames.WebApi.Controllers;
@@ -16,6 +18,7 @@ public sealed class JogoController : ControllerBase
         _servico = servico;
     }
 
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<RetroGamesResponseApiModel<PaginaResponseApiModel<ListarJogoResponseApiModel>>>>
         Listar([FromQuery] ListarJogoRequestApiModel request)
@@ -27,7 +30,8 @@ public sealed class JogoController : ControllerBase
             filtro.TamanhoPagina,
             filtro.Busca,
             filtro.IdPlataforma,
-            filtro.IdGenero);
+            filtro.IdGenero,
+            request.IncluirInativos);
 
         var pagina = new PaginaResponseApiModel<ListarJogoResponseApiModel>(
             jogos.Select(jogo => jogo.ParaResponse()).ToArray(),
@@ -43,6 +47,7 @@ public sealed class JogoController : ControllerBase
         });
     }
 
+    [AllowAnonymous]
     [HttpGet("{id:int}")]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>>
         ListarPorId(int id)
@@ -56,6 +61,7 @@ public sealed class JogoController : ControllerBase
         });
     }
 
+    [Authorize(Policy = Politicas.Administrador)]
     [HttpPost]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>>
         Inserir([FromBody] InserirJogoRequestApiModel request)
@@ -71,6 +77,7 @@ public sealed class JogoController : ControllerBase
         return CreatedAtAction(nameof(ListarPorId), new { id = criado.Jogo.Id }, resposta);
     }
 
+    [Authorize(Policy = Politicas.Administrador)]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>>
         Alterar(int id, [FromBody] AlterarJogoRequestApiModel request)
@@ -85,6 +92,7 @@ public sealed class JogoController : ControllerBase
         });
     }
 
+    [Authorize(Policy = Politicas.Administrador)]
     [HttpDelete("{id:int}")]
     public async Task<ActionResult<RetroGamesResponseApiModel>> Excluir(int id)
     {

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RetroGames.Services;
 using RetroGames.WebApi.ApiModels;
@@ -16,6 +17,7 @@ public sealed class CondicaoJogoController : ControllerBase
         _servico = servico;
     }
 
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarCondicaoJogoResponseApiModel[]>>>
         Listar()

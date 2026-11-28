@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RetroGames.Services;
 using RetroGames.WebApi.ApiModels;
+using RetroGames.WebApi.Configuration;
 using RetroGames.WebApi.Mappers;
 
 namespace RetroGames.WebApi.Controllers;
@@ -16,6 +18,7 @@ public sealed class PlataformaController : ControllerBase
         _servico = servico;
     }
 
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPlataformaResponseApiModel[]>>>
         Listar()
@@ -29,6 +32,7 @@ public sealed class PlataformaController : ControllerBase
         });
     }
 
+    [AllowAnonymous]
     [HttpGet("{id:int}")]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPlataformaResponseApiModel>>>
         ListarPorId(int id)
@@ -42,21 +46,23 @@ public sealed class PlataformaController : ControllerBase
         });
     }
 
+    [Authorize(Policy = Politicas.Administrador)]
     [HttpPost]
-public async Task<ActionResult<RetroGamesResponseApiModel<ListarPlataformaResponseApiModel>>>
-    Inserir([FromBody] InserirPlataformaRequestApiModel request)
-{
-    var criada = await _servico.InserirAsync(request.ParaModel());
-
-    var resposta = new RetroGamesResponseApiModel<ListarPlataformaResponseApiModel>
+    public async Task<ActionResult<RetroGamesResponseApiModel<ListarPlataformaResponseApiModel>>>
+        Inserir([FromBody] InserirPlataformaRequestApiModel request)
     {
-        ResponseCode = ResponseCodes.SUCESSO,
-        Data = criada.ParaResponse()
-    };
+        var criada = await _servico.InserirAsync(request.ParaModel());
 
-    return CreatedAtAction(nameof(ListarPorId), new { id = criada.Id }, resposta);
-}
+        var resposta = new RetroGamesResponseApiModel<ListarPlataformaResponseApiModel>
+        {
+            ResponseCode = ResponseCodes.SUCESSO,
+            Data = criada.ParaResponse()
+        };
 
+        return CreatedAtAction(nameof(ListarPorId), new { id = criada.Id }, resposta);
+    }
+
+    [Authorize(Policy = Politicas.Administrador)]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPlataformaResponseApiModel>>>
         Alterar(int id, [FromBody] AlterarPlataformaRequestApiModel request)
@@ -71,6 +77,7 @@ public async Task<ActionResult<RetroGamesResponseApiModel<ListarPlataformaRespon
         });
     }
 
+    [Authorize(Policy = Politicas.Administrador)]
     [HttpDelete("{id:int}")]
     public async Task<ActionResult<RetroGamesResponseApiModel>> Excluir(int id)
     {
