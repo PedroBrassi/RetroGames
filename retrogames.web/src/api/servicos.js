@@ -12,6 +12,20 @@ export const jogoApi = {
 
 export const plataformaApi = {
   listar: (signal) => obterDados('/Plataforma', { signal }),
+
+  async inserir(dados) {
+    const { data: resposta } = await api.post('/Plataforma', dados)
+    return resposta.data
+  },
+
+  async alterar(id, dados) {
+    const { data: resposta } = await api.put('/Plataforma/' + encodeURIComponent(id), dados)
+    return resposta.data
+  },
+
+  async excluir(id) {
+    await api.delete('/Plataforma/' + encodeURIComponent(id))
+  },
 }
 
 export const generoApi = {

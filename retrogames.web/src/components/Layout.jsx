@@ -52,6 +52,15 @@ export default function Layout({ usuario, verificandoSessao, aoSair }) {
                 >
                   Catálogo
                 </NavLink>
+                {usuario?.perfil === 'Administrador' && (
+                  <NavLink
+                    to="/admin"
+                    className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
+                    onClick={() => definirMenuAberto(false)}
+                  >
+                    Administração
+                  </NavLink>
+                )}
               </div>
               {!verificandoSessao && (
                 <div className="navbar-nav flex-md-row align-items-md-center gap-md-2 ms-md-auto">

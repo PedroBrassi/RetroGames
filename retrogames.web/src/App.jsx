@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { autenticacaoApi } from './api/servicos.js'
+import AreaAdministrativa from './components/AreaAdministrativa.jsx'
 import Layout from './components/Layout.jsx'
+import Plataformas from './pages/Admin/Plataformas.jsx'
 import Catalogo from './pages/Catalogo/Catalogo.jsx'
 import DetalheJogo from './pages/DetalheJogo/DetalheJogo.jsx'
 import Login from './pages/Login/Login.jsx'
@@ -42,6 +44,12 @@ export default function App() {
         <Route path="login" element={
           <Login usuario={usuario} verificandoSessao={verificandoSessao} aoEntrar={definirUsuario} />
         } />
+        <Route path="admin" element={
+          <AreaAdministrativa usuario={usuario} verificandoSessao={verificandoSessao} />
+        }>
+          <Route index element={<Navigate to="plataformas" replace />} />
+          <Route path="plataformas" element={<Plataformas aoSessaoExpirada={() => definirUsuario(null)} />} />
+        </Route>
         <Route path="*" element={<NaoEncontrada />} />
       </Route>
     </Routes>
