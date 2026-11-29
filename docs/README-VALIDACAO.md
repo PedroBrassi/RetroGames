@@ -8,9 +8,9 @@ A Aula 9 e as histórias C01 a C08 estão implementadas. Este checklist registra
 - [x] `npm --prefix retrogames.web run build` gerou o build de produção.
 - [x] A migração `database/005_modulo_compras.sql` rodou e a API iniciou.
 
-Esses resultados foram registrados antes da alteração em `Program.cs` que resolveu o registro do filtro antiforgery. Repitam os testes no commit que contém essa alteração.
+Os resultados acima foram registrados antes da correção em `Program.cs`. A validação da versão de entrega está registrada na seção seguinte.
 
-## Repetir no commit de entrega
+## Validação da versão de entrega
 
 A partir da raiz do repositório:
 
@@ -20,8 +20,8 @@ npm --prefix retrogames.web ci &&
 npm --prefix retrogames.web run build
 ```
 
-- [ ] Os testes passaram e o front-end compilou no commit de entrega.
-- [ ] Em um banco de teste, a migração foi aplicada e a loja iniciou conforme o [README principal](../README.md).
+- [x] No commit [`bbbab5b`](https://github.com/PedroBrassi/RetroGames/commit/bbbab5b), `dotnet test RetroGames.sln` passou com 65 testes, zero falhas e zero ignorados. `npm --prefix retrogames.web run build` concluiu com Vite 8.3.8.
+- [x] A loja e a API foram usadas na validação local com MySQL de C04 e C06. O fluxo de preparação do banco e inicialização está no [README principal](../README.md).
 
 ## Cliente e checkout
 
@@ -34,7 +34,8 @@ npm --prefix retrogames.web run build
 | C04 | Com um jogo que ainda tenha de 1 a 9 unidades, pedir uma unidade acima do estoque. | A API responde 409 com código 111. Nenhum pedido novo aparece e o estoque permanece igual ao valor de antes da tentativa. |
 | C06 | Abrir o detalhe do pedido como dono. Em outra conta de cliente, abrir o mesmo endereço de detalhe. | O dono vê data, situação, itens e total. A outra conta recebe acesso negado, com 403 e código 113. |
 
-- [ ] C01 a C06 conferidos.
+- [x] [C04 — Checkout](https://github.com/PedroBrassi/RetroGames/issues/4) e [C06 — Detalhe do pedido](https://github.com/PedroBrassi/RetroGames/issues/6) concluídas, com evidências de API, interface e testes.
+- [ ] Registrar o aceite de C01, C02, C03 e C05.
 
 ## Administração, regressão e apresentação
 
