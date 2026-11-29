@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { pedidoApi } from '../../api/servicos.js'
 import { obterMensagemErro } from '../../api/erros.js'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado.jsx'
+import SituacaoPedido from '../../components/SituacaoPedido.jsx'
 import { formatarPreco } from '../../lib/formato.js'
 
 export default function PedidosAdmin({ aoSessaoExpirada }) {
@@ -48,26 +49,29 @@ export default function PedidosAdmin({ aoSessaoExpirada }) {
 
   return (
     <section>
-      <h1>Pedidos</h1>
-      <label className="form-label" htmlFor="filtro-situacao">Situação</label>
-      <select className="form-select mb-3 w-auto" id="filtro-situacao" value={filtro}
+      <h1 className="loja-titulo-pagina">Pedidos</h1>
+      <div className="loja-card loja-painel loja-filtros">
+        <label className="form-label" htmlFor="filtro-situacao">Filtrar por situação</label>
+      <select className="form-select w-auto" id="filtro-situacao" value={filtro}
         onChange={evento => definirFiltro(evento.target.value)}>
         <option value="">Todas</option>
         {resultado?.situacoes?.map(situacao => <option value={situacao.id} key={situacao.id}>{situacao.descricao}</option>)}
       </select>
-      {mensagem && (mensagem.erro ? <MensagemErro mensagem={mensagem.texto} /> : <p role="status">{mensagem.texto}</p>)}
+      </div>
+      {mensagem && (mensagem.erro ? <MensagemErro mensagem={mensagem.texto} /> : <p className="alert alert-success" role="status">{mensagem.texto}</p>)}
       {!atual && <Carregando />}
       {atual?.erro && <MensagemErro mensagem={atual.erro} aoTentarNovamente={() => atualizar(valor => valor + 1)} />}
-      {atual?.pedidos?.length === 0 && <p>Nenhum pedido para esta situação.</p>}
+      {atual?.pedidos?.length === 0 && <div className="loja-card loja-painel"><p className="mb-0">Nenhum pedido para esta situação.</p></div>}
       {atual?.pedidos?.length > 0 && (
-        <div className="table-responsive">
-          <table className="table align-middle">
+        <div className="table-responsive loja-card loja-tabela-pedidos">
+          <table className="table align-middle mb-0">
             <thead><tr><th scope="col">Pedido</th><th scope="col">Cliente</th><th scope="col">Total</th><th scope="col">Situação</th></tr></thead>
             <tbody>{atual.pedidos.map(pedido => (
               <tr key={pedido.id}>
-                <td><Link to={'/admin/pedidos/' + pedido.id}>#{pedido.id}</Link></td>
-                <td>#{pedido.idUsuario}</td><td>{formatarPreco(pedido.total)}</td>
+                <td><Link className="loja-ano-tag fw-bold" to={'/admin/pedidos/' + pedido.id}>#{pedido.id}</Link></td>
+                <td className="loja-ano-tag">#{pedido.idUsuario}</td><td className="loja-ano-tag fw-bold">{formatarPreco(pedido.total)}</td>
                 <td>
+                  <div className="mb-2"><SituacaoPedido id={pedido.idSituacao} descricao={pedido.situacao} /></div>
                   <form className="d-flex gap-2" onSubmit={evento => alterar(evento, pedido)}>
                     <select className="form-select w-auto" name="idSituacao" defaultValue={pedido.idSituacao}
                       aria-label={'Situação do pedido ' + pedido.id} disabled={!!gravando}>

@@ -103,35 +103,43 @@ export default function Catalogo() {
 
   return (
     <>
-      <h1 className="mb-4">Catálogo</h1>
-      <form className="row g-3 align-items-end mb-4" onSubmit={pesquisar}>
-        <div className="col-12 col-lg">
-          <label className="form-label" htmlFor="busca-jogo">Buscar por nome</label>
-          <div className="input-group">
-            <input key={busca} id="busca-jogo" name="busca" className="form-control" type="search"
-              defaultValue={busca} />
-            <button className="btn btn-primary" type="submit">Buscar</button>
+      <header className="loja-hero-banner">
+        <span className="loja-hero-kicker">Arcade &amp; Clássicos</span>
+        <h1 className="loja-titulo-catalogo">Catálogo de jogos</h1>
+        <p className="loja-hero-subtitulo">
+          Cartuchos, consoles e títulos retrô selecionados para a sua coleção.
+        </p>
+      </header>
+      <form className="loja-card loja-painel loja-filtros" onSubmit={pesquisar} aria-label="Filtrar catálogo">
+        <div className="row g-3 align-items-end">
+          <div className="col-12 col-lg">
+            <label className="form-label" htmlFor="busca-jogo">Buscar por nome</label>
+            <div className="input-group">
+              <input key={busca} id="busca-jogo" name="busca" className="form-control" type="search"
+                placeholder="Ex.: Super Mario, Sonic, Street Fighter..." defaultValue={busca} />
+              <button className="btn btn-primary" type="submit">Buscar</button>
+            </div>
           </div>
-        </div>
-        <div className="col-12 col-sm-6 col-lg-3">
-          <label className="form-label" htmlFor="filtro-plataforma">Plataforma</label>
-          <select id="filtro-plataforma" className="form-select" value={idPlataforma ?? ''}
-            disabled={!opcoes.dados} onChange={(evento) => alterarFiltro('idPlataforma', evento.target.value)}>
-            <option value="">Todas as plataformas</option>
-            {opcoes.dados?.plataformas.map((plataforma) => (
-              <option key={plataforma.id} value={plataforma.id}>{plataforma.nome}</option>
-            ))}
-          </select>
-        </div>
-        <div className="col-12 col-sm-6 col-lg-3">
-          <label className="form-label" htmlFor="filtro-genero">Gênero</label>
-          <select id="filtro-genero" className="form-select" value={idGenero ?? ''}
-            disabled={!opcoes.dados} onChange={(evento) => alterarFiltro('idGenero', evento.target.value)}>
-            <option value="">Todos os gêneros</option>
-            {opcoes.dados?.generos.map((genero) => (
-              <option key={genero.id} value={genero.id}>{genero.nome}</option>
-            ))}
-          </select>
+          <div className="col-12 col-sm-6 col-lg-3">
+            <label className="form-label" htmlFor="filtro-plataforma">Plataforma</label>
+            <select id="filtro-plataforma" className="form-select" value={idPlataforma ?? ''}
+              disabled={!opcoes.dados} onChange={(evento) => alterarFiltro('idPlataforma', evento.target.value)}>
+              <option value="">Todas as plataformas</option>
+              {opcoes.dados?.plataformas.map((plataforma) => (
+                <option key={plataforma.id} value={plataforma.id}>{plataforma.nome}</option>
+              ))}
+            </select>
+          </div>
+          <div className="col-12 col-sm-6 col-lg-3">
+            <label className="form-label" htmlFor="filtro-genero">Gênero</label>
+            <select id="filtro-genero" className="form-select" value={idGenero ?? ''}
+              disabled={!opcoes.dados} onChange={(evento) => alterarFiltro('idGenero', evento.target.value)}>
+              <option value="">Todos os gêneros</option>
+              {opcoes.dados?.generos.map((genero) => (
+                <option key={genero.id} value={genero.id}>{genero.nome}</option>
+              ))}
+            </select>
+          </div>
         </div>
       </form>
 
@@ -145,7 +153,7 @@ export default function Catalogo() {
       {!dados && !resultado.erro && <Carregando mensagem="Carregando jogos..." />}
       {dados?.itens.length === 0 && <EstadoVazio mensagem="Nenhum jogo encontrado nesta página." />}
       {dados?.itens.length > 0 && (
-        <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+        <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 g-xl-4">
           {dados.itens.map((jogo) => (
             <div className="col" key={jogo.id}><CardJogo jogo={jogo} /></div>
           ))}

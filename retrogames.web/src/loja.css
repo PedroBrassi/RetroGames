@@ -1,46 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
 :root {
-  --bs-primary: #5941a9;
-  --bs-link-color-rgb: 74, 49, 145;
-  --bs-body-bg: #fbfaf7;
-  --bs-body-color: #252039;
+  --bs-primary: #6338f5;
+  --bs-link-color-rgb: 99, 56, 245;
+  --bs-body-bg: #f6f6f9;
+  --bs-body-color: #161524;
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Tokens RetroGames */
+  --rg-ink: #161524;
+  --rg-ink-muted: #5a5872;
+  --rg-surface: #ffffff;
+  --rg-surface-subtle: #f0eff7;
+  --rg-border: #dcd9ea;
+  --rg-border-strong: #161524;
+  --rg-purple: #6338f5;
+  --rg-purple-dark: #4b24d1;
+  --rg-purple-soft: #eee9ff;
+  --rg-cyan: #00d4ff;
+  --rg-cyan-soft: #e0f9ff;
+  --rg-magenta: #ff2a85;
+  --rg-shadow-arcade: 4px 4px 0px #161524;
+  --rg-shadow-arcade-sm: 3px 3px 0px #161524;
+  --rg-shadow-soft: 0 4px 20px rgba(22, 21, 36, 0.05);
+  --rg-font-display: 'Chakra Petch', sans-serif;
+  --rg-font-mono: 'JetBrains Mono', monospace;
 }
 
+/* Cabeçalho global */
 .loja-cabecalho {
-  background: #eee8fa;
+  background: var(--rg-surface);
+  border-bottom: 2px solid var(--rg-border-strong);
 }
 
 .loja-marca {
-  color: #312054;
-  font-weight: 850;
-  letter-spacing: -0.055em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--rg-ink);
+  font-family: var(--rg-font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
 }
 
 .loja-marca::before {
   content: '';
   display: inline-block;
-  width: .8em;
-  height: .8em;
-  margin-right: .4em;
-  border: .22em solid #5941a9;
-  border-radius: .18em;
-  vertical-align: -.02em;
+  width: 0.85em;
+  height: 0.85em;
+  background: var(--rg-cyan);
+  border: 2px solid var(--rg-ink);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--rg-purple);
 }
 
-h1, h2 {
-  letter-spacing: -.035em;
+h1, h2, .h4, .h5 {
+  font-family: var(--rg-font-display);
+  letter-spacing: -0.02em;
+  color: var(--rg-ink);
+}
+
+/* Botões com tátil de Arcade + limpeza moderna */
+.btn {
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .btn-primary {
-  --bs-btn-bg: #5941a9;
-  --bs-btn-border-color: #5941a9;
-  --bs-btn-hover-bg: #453283;
-  --bs-btn-hover-border-color: #453283;
-  --bs-btn-active-bg: #3a286f;
-  --bs-btn-active-border-color: #3a286f;
+  --bs-btn-bg: var(--rg-purple);
+  --bs-btn-border-color: var(--rg-ink);
+  --bs-btn-hover-bg: var(--rg-purple-dark);
+  --bs-btn-hover-border-color: var(--rg-ink);
+  --bs-btn-active-bg: #3b19b0;
+  --bs-btn-active-border-color: var(--rg-ink);
+  border-width: 1.5px;
+  box-shadow: var(--rg-shadow-arcade-sm);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--rg-ink);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--rg-ink);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--rg-ink);
+  --bs-btn-border-color: var(--rg-ink);
+  --bs-btn-hover-color: var(--rg-ink);
+  --bs-btn-hover-bg: var(--rg-cyan-soft);
+  --bs-btn-hover-border-color: var(--rg-ink);
+  --bs-btn-active-bg: #bdf3ff;
+  --bs-btn-active-border-color: var(--rg-ink);
+  border-width: 1.5px;
+  background-color: var(--rg-surface);
+}
+
+.btn-outline-primary:hover:not(:disabled) {
+  box-shadow: 3px 3px 0 var(--rg-ink);
+  transform: translate(-1px, -1px);
+}
+
+.btn-outline-danger {
+  border-width: 1.5px;
 }
 
 .nav-pills {
-  --bs-nav-pills-link-active-bg: #5941a9;
+  --bs-nav-pills-link-active-bg: var(--rg-purple);
 }
 
 .form-conta {
@@ -48,6 +121,491 @@ h1, h2 {
 }
 
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid #453283;
-  outline-offset: 3px;
+  outline: 2px solid var(--rg-cyan);
+  outline-offset: 2px;
+}
+
+/* Link de navegação de retorno */
+.loja-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  font-family: var(--rg-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--rg-ink-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.loja-voltar:hover {
+  color: var(--rg-purple);
+}
+
+/* Títulos e Banner Hero Arcade Minimalista */
+.loja-titulo-pagina {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+}
+
+.loja-hero-banner,
+.loja-detalhe-cabecalho {
+  position: relative;
+  margin: 0 0 1.5rem;
+  padding: clamp(1.5rem, 3.8vw, 2.75rem);
+  border: 2px solid var(--rg-ink);
+  border-radius: 1rem;
+  background-color: #141226;
+  background-image:
+    radial-gradient(circle at 92% 18%, rgba(0, 212, 255, 0.22) 0, transparent 42%),
+    radial-gradient(circle at 82% 95%, rgba(255, 42, 133, 0.22) 0, transparent 46%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px, 24px 24px;
+  box-shadow: var(--rg-shadow-arcade);
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.loja-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  border-radius: 0.35rem;
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--rg-cyan);
+  font-family: var(--rg-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.loja-hero-kicker::before {
+  content: '▶';
+  font-size: 0.65rem;
+}
+
+.loja-titulo-catalogo,
+.loja-detalhe-cabecalho h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.loja-detalhe-cabecalho h1 {
+  margin-top: 0.75rem;
+}
+
+.loja-hero-subtitulo {
+  margin: 0.6rem 0 0;
+  max-width: 52ch;
+  color: #c5c2dc;
+  font-size: 0.95rem;
+}
+
+.loja-detalhe-cabecalho .loja-texto-secundario {
+  color: #d6d3eb;
+  font-family: var(--rg-font-mono);
+}
+
+/* Cards & Painéis */
+.loja-card {
+  min-width: 0;
+  border: 1.5px solid var(--rg-border);
+  border-radius: 0.875rem;
+  background-color: var(--rg-surface);
+  box-shadow: var(--rg-shadow-soft);
+  overflow-wrap: anywhere;
+}
+
+.loja-painel {
+  padding: clamp(1.1rem, 2.2vw, 1.5rem);
+}
+
+/* Barra de Filtros */
+.loja-filtros {
+  margin-bottom: 1.75rem;
+  border-color: var(--rg-ink);
+  box-shadow: var(--rg-shadow-arcade-sm);
+  background-color: var(--rg-surface);
+}
+
+.loja-filtros .form-label {
+  font-family: var(--rg-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--rg-ink-muted);
+  margin-bottom: 0.4rem;
+}
+
+.loja-filtros .form-control,
+.loja-filtros .form-select,
+.loja-item-carrinho .form-select {
+  min-width: 0;
+  min-height: 2.75rem;
+  border: 1.5px solid var(--rg-border);
+  border-radius: 0.5rem;
+  background-color: var(--rg-surface-subtle);
+  font-size: 0.925rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.loja-filtros .form-control:focus,
+.loja-filtros .form-select:focus,
+.loja-item-carrinho .form-select:focus {
+  background-color: var(--rg-surface);
+  border-color: var(--rg-purple);
+  box-shadow: 0 0 0 3px rgba(99, 56, 245, 0.14);
+}
+
+/* Card de Jogo (Cartucho Minimalista) */
+.loja-card-jogo {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1.5px solid var(--rg-border);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.loja-card-jogo:hover {
+  transform: translate(-2px, -3px);
+  border-color: var(--rg-ink);
+  box-shadow: var(--rg-shadow-arcade);
+}
+
+.loja-card-jogo__faixa {
+  height: 6px;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: linear-gradient(90deg, var(--rg-purple) 0%, var(--rg-cyan) 100%);
+  border-bottom: 1px solid var(--rg-border);
+}
+
+.loja-card-jogo__cabecalho,
+.loja-card-jogo__compra {
+  padding: 1.15rem;
+}
+
+.loja-card-jogo__cabecalho {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.loja-card-jogo__cabecalho h2 {
+  margin: 0.85rem 0 0.45rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--rg-ink);
+}
+
+.loja-card-jogo__generos {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.loja-card-jogo__compra {
+  display: grid;
+  gap: 0.85rem;
+  background-color: #faf9fd;
+  border-top: 1px dashed var(--rg-border);
+  border-radius: 0 0 0.8rem 0.8rem;
+}
+
+.loja-metadados,
+.loja-preco-estoque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+}
+
+.loja-preco-estoque {
+  justify-content: space-between;
+}
+
+.loja-preco {
+  color: var(--rg-ink);
+  font-family: var(--rg-font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.loja-texto-secundario {
+  color: var(--rg-ink-muted);
+  font-size: 0.85rem;
+}
+
+.loja-ano-tag {
+  font-family: var(--rg-font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* Etiquetas / Badges estilo Cartucho & Status */
+.loja-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  border-radius: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  font-family: var(--rg-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  border: 1px solid transparent;
+}
+
+.loja-etiqueta--roxa {
+  color: var(--rg-purple-dark);
+  background: var(--rg-purple-soft);
+  border-color: rgba(99, 56, 245, 0.25);
+}
+
+.loja-etiqueta--verde {
+  color: #0e583b;
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.loja-etiqueta--neutra {
+  color: #4b495e;
+  background: #ecebf2;
+  border-color: #d4d2e0;
+}
+
+.loja-etiqueta--amarela {
+  color: #713f12;
+  background: #fef9c3;
+  border-color: #fde047;
+}
+
+.loja-etiqueta--azul {
+  color: #075985;
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+}
+
+.loja-etiqueta--vermelha {
+  color: #9f1239;
+  background: #ffe4e6;
+  border-color: #fda4af;
+}
+
+.loja-etiqueta__ponto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.loja-filtros .btn,
+.loja-card-jogo .btn,
+.loja-detalhe-compra .btn,
+.loja-resumo-compra .btn,
+.loja-item-carrinho .btn {
+  min-height: 2.75rem;
+  align-content: center;
+}
+
+/* Layouts de Compra, Detalhe e Carrinho */
+.loja-layout-compra {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.loja-resumo-compra {
+  display: grid;
+  gap: 0.9rem;
+  border: 1.5px solid var(--rg-ink);
+  box-shadow: var(--rg-shadow-arcade-sm);
+}
+
+.loja-resumo-compra > .alert {
+  margin-bottom: 0;
+}
+
+.loja-resumo-compra__valor,
+.loja-total-pedido {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+}
+
+.loja-resumo-compra .loja-preco {
+  font-size: 1.55rem;
+  color: var(--rg-purple);
+}
+
+/* Ficha Técnica do Jogo */
+.loja-ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.75rem 1rem;
+  margin: 1rem 0 0;
+}
+
+.loja-ficha dt {
+  font-family: var(--rg-font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--rg-ink-muted);
+}
+
+.loja-ficha dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.loja-detalhe-descricao {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px dashed var(--rg-border);
+}
+
+/* Carrinho */
+.loja-itens-carrinho {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.loja-item-carrinho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  padding: 1.15rem;
+}
+
+.loja-item-carrinho + .loja-item-carrinho {
+  border-top: 1px solid var(--rg-border);
+}
+
+.loja-item-carrinho__jogo,
+.loja-item-carrinho__remover {
+  grid-column: 1 / -1;
+}
+
+.loja-item-carrinho__titulo {
+  color: var(--rg-ink);
+  font-family: var(--rg-font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.loja-item-carrinho__titulo:hover {
+  color: var(--rg-purple);
+}
+
+.loja-item-carrinho__quantidade,
+.loja-item-carrinho__subtotal {
+  display: grid;
+  gap: 0.3rem;
+  font-family: var(--rg-font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--rg-ink-muted);
+}
+
+.loja-item-carrinho__subtotal {
+  text-align: right;
+}
+
+.loja-item-carrinho__subtotal strong {
+  font-size: 1rem;
+  color: var(--rg-ink);
+}
+
+/* Pedidos e Tabela Admin */
+.loja-lista-pedido {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loja-lista-pedido li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.7rem;
+  padding: 0.6rem 0;
+  border-top: 1px dashed var(--rg-border);
+}
+
+.loja-total-pedido {
+  margin-top: 0.25rem;
+  padding-top: 0.85rem;
+  border-top: 1.5px solid var(--rg-ink);
+  font-weight: 600;
+}
+
+.loja-tabela-pedidos {
+  border-color: var(--rg-ink);
+}
+
+.loja-tabela-pedidos thead th {
+  background-color: var(--rg-surface-subtle);
+  border-bottom: 1.5px solid var(--rg-ink);
+  font-family: var(--rg-font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--rg-ink-muted);
+}
+
+.loja-tabela-pedidos th,
+.loja-tabela-pedidos td {
+  padding: 0.9rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .loja-item-carrinho {
+    grid-template-columns: minmax(0, 1fr) 7.5rem minmax(6rem, auto) auto;
+    align-items: center;
+  }
+
+  .loja-item-carrinho__jogo,
+  .loja-item-carrinho__remover {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 992px) {
+  .loja-layout-compra {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+  }
+
+  .loja-layout-detalhe {
+    grid-template-areas: "ficha compra";
+  }
+
+  .loja-detalhe-ficha { grid-area: ficha; }
+  .loja-detalhe-compra { grid-area: compra; }
+
+  .loja-layout-compra > .loja-resumo-compra {
+    position: sticky;
+    top: 1rem;
+  }
 }

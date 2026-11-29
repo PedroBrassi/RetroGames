@@ -30,39 +30,49 @@ export default function Carrinho({ carrinho, aoSessaoExpirada }) {
 
   return (
     <section>
-      <h1>Carrinho</h1>
-      {mensagem && <MensagemErro mensagem={mensagem} />}
+      <h1 className="loja-titulo-pagina">Carrinho</h1>
       {carrinho.itens.length === 0 ? (
-        <p>Seu carrinho está vazio. <Link to="/">Explore o catálogo.</Link></p>
+        <div className="loja-card loja-painel">
+          <p className="mb-3">Seu carrinho está vazio.</p>
+          <Link className="btn btn-outline-primary" to="/">Explorar catálogo</Link>
+        </div>
       ) : (
-        <>
-          <ul className="list-group mb-3">
+        <div className="loja-layout-compra">
+          <ul className="loja-card loja-itens-carrinho">
             {carrinho.itens.map(item => (
-              <li className="list-group-item d-grid d-md-flex align-items-md-center gap-3" key={item.idJogo}>
-                <div className="me-auto">
-                  <Link to={'/jogos/' + item.idJogo} className="fw-semibold">{item.nome}</Link>
-                  <div>{formatarPreco(item.preco)} por unidade</div>
+              <li className="loja-item-carrinho" key={item.idJogo}>
+                <div className="loja-item-carrinho__jogo">
+                  <Link to={'/jogos/' + item.idJogo} className="loja-item-carrinho__titulo">{item.nome}</Link>
+                  <div className="loja-texto-secundario">{formatarPreco(item.preco)} por unidade</div>
                 </div>
-                <label className="d-flex align-items-center gap-2">
+                <label className="loja-item-carrinho__quantidade">
                   Quantidade
                   <select className="form-select" aria-label={'Quantidade de ' + item.nome} value={item.quantidade}
                     disabled={enviando} onChange={evento => carrinho.alterar(item.idJogo, Number(evento.target.value))}>
                     {Array.from({ length: 10 }, (_, i) => <option key={i + 1}>{i + 1}</option>)}
                   </select>
                 </label>
-                <strong>{formatarPreco(item.preco * item.quantidade)}</strong>
-                <button className="btn btn-outline-danger" type="button" disabled={enviando}
-                  onClick={() => carrinho.remover(item.idJogo)}>Remover</button>
+                <div className="loja-item-carrinho__subtotal">
+                  <span>Subtotal</span>
+                  <strong>{formatarPreco(item.preco * item.quantidade)}</strong>
+                </div>
+                <button className="btn btn-outline-danger loja-item-carrinho__remover" type="button" disabled={enviando}
+                  aria-label={'Remover ' + item.nome} onClick={() => carrinho.remover(item.idJogo)}>Remover</button>
               </li>
             ))}
           </ul>
-          <div className="d-flex flex-wrap gap-3 justify-content-between align-items-center">
-            <div><strong>Total estimado {formatarPreco(total)}</strong><br /><small>O preço e o estoque são conferidos na finalização.</small></div>
-            <button className="btn btn-primary" onClick={finalizar} disabled={enviando} type="button">
+          <aside className="loja-card loja-painel loja-resumo-compra" aria-label="Resumo da compra">
+            <div className="loja-resumo-compra__valor">
+              <span>Total estimado</span>
+              <strong className="loja-preco">{formatarPreco(total)}</strong>
+            </div>
+            <p className="loja-texto-secundario mb-0">O preço e o estoque são conferidos na finalização.</p>
+            {mensagem && <MensagemErro mensagem={mensagem} />}
+            <button className="btn btn-primary w-100" onClick={finalizar} disabled={enviando} type="button">
               {enviando ? 'Finalizando...' : 'Finalizar compra'}
             </button>
-          </div>
-        </>
+          </aside>
+        </div>
       )}
     </section>
   )

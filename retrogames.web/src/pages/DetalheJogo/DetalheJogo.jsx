@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { obterMensagemErro } from '../../api/erros.js'
 import { jogoApi } from '../../api/servicos.js'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado.jsx'
+import DisponibilidadeJogo from '../../components/DisponibilidadeJogo.jsx'
 import { formatarPreco } from '../../lib/formato.js'
 
 function lerId(valor) {
@@ -40,11 +41,13 @@ export default function DetalheJogo({ usuario, carrinho }) {
   }, [id, tentativa])
 
   const atual = resultado?.id === id && resultado.tentativa === tentativa ? resultado : null
+
   const jogo = atual?.jogo
+  const quantidadeNoCarrinho = carrinho.itens.find(item => item.idJogo === jogo?.id)?.quantidade ?? 0
 
   return (
     <>
-      <Link className="d-inline-block mb-3" to="/">Voltar ao catálogo</Link>
+      <Link className="loja-voltar" to="/">← Voltar ao catálogo</Link>
 
       {id === null && <MensagemErro mensagem="Jogo não encontrado." />}
       {id !== null && !atual && <Carregando mensagem="Carregando detalhes do jogo..." />}
@@ -56,46 +59,60 @@ export default function DetalheJogo({ usuario, carrinho }) {
       )}
       {jogo && (
         <article>
-          <h1>{jogo.nome}</h1>
-          <p className="fs-4 fw-bold mb-1">{formatarPreco(jogo.preco)}</p>
-          <p className="mb-4">
-            {jogo.estoque === 0 ? 'Esgotado' : jogo.estoque + ' em estoque'}
-          </p>
-
-          {usuario?.perfil === 'Cliente' && (
-            <div className="d-flex flex-wrap gap-2 mb-4">
-              <button className="btn btn-primary" type="button"
-                disabled={!jogo.ativo || jogo.estoque < 1 || (carrinho.itens.find(item => item.idJogo === jogo.id)?.quantidade ?? 0) >= Math.min(10, jogo.estoque)}
-                onClick={() => carrinho.adicionar(jogo)}>Adicionar ao carrinho</button>
-              <Link className="btn btn-outline-primary" to="/carrinho">
-                Ver carrinho ({carrinho.itens.find(item => item.idJogo === jogo.id)?.quantidade ?? 0} deste jogo)
-              </Link>
+          <header className="loja-detalhe-cabecalho">
+            <div className="loja-metadados">
+              <span className="loja-etiqueta loja-etiqueta--roxa">{jogo.nomePlataforma}</span>
+              <span className="loja-texto-secundario">{jogo.anoLancamento}</span>
             </div>
-          )}
-          {!usuario && jogo.estoque > 0 && <Link className="btn btn-primary mb-4" to="/login"
-            state={{ voltar: '/jogos/' + id }}>Entre para comprar</Link>}
+            <h1>{jogo.nome}</h1>
+          </header>
 
-          <dl className="row">
-            <dt className="col-sm-3">Plataforma</dt>
-            <dd className="col-sm-9">{jogo.nomePlataforma}</dd>
-            <dt className="col-sm-3">Condição</dt>
-            <dd className="col-sm-9">{jogo.descricaoCondicaoJogo}</dd>
-            <dt className="col-sm-3">Ano de lançamento</dt>
-            <dd className="col-sm-9">{jogo.anoLancamento}</dd>
-            {jogo.generos.length > 0 && (
-              <>
-                <dt className="col-sm-3">Gêneros</dt>
-                <dd className="col-sm-9">{jogo.generos.map((genero) => genero.nome).join(', ')}</dd>
-              </>
-            )}
-          </dl>
+          <div className="loja-layout-compra loja-layout-detalhe">
+            <aside className="loja-card loja-painel loja-resumo-compra loja-detalhe-compra" aria-label="Disponibilidade e compra">
+              <div className="loja-preco-estoque">
+                <strong className="loja-preco">{formatarPreco(jogo.preco)}</strong>
+                <DisponibilidadeJogo estoque={jogo.estoque} />
+              </div>
 
-          {jogo.descricao?.trim() && (
-            <section aria-label="Descrição">
-              <h2 className="h5">Descrição</h2>
-              <p>{jogo.descricao}</p>
-            </section>
-          )}
+              {usuario?.perfil === 'Cliente' && (
+                <div className="d-grid gap-2">
+                  <button className="btn btn-primary" type="button"
+                    disabled={!jogo.ativo || jogo.estoque < 1 || quantidadeNoCarrinho >= Math.min(10, jogo.estoque)}
+                    onClick={() => carrinho.adicionar(jogo)}>Adicionar ao carrinho</button>
+                  <Link className="btn btn-outline-primary" to="/carrinho">
+                    Ver carrinho ({quantidadeNoCarrinho} deste jogo)
+                  </Link>
+                </div>
+              )}
+              {!usuario && jogo.estoque > 0 && <Link className="btn btn-primary" to="/login"
+                state={{ voltar: '/jogos/' + id }}>Entre para comprar</Link>}
+            </aside>
+
+            <div className="loja-card loja-painel loja-detalhe-ficha">
+              <h2 className="h5">Ficha técnica</h2>
+              <dl className="loja-ficha">
+                <dt>Plataforma</dt>
+                <dd>{jogo.nomePlataforma}</dd>
+                <dt>Condição</dt>
+                <dd>{jogo.descricaoCondicaoJogo}</dd>
+                <dt>Ano de lançamento</dt>
+                <dd>{jogo.anoLancamento}</dd>
+                {jogo.generos.length > 0 && (
+                  <>
+                    <dt>Gêneros</dt>
+                    <dd>{jogo.generos.map((genero) => genero.nome).join(', ')}</dd>
+                  </>
+                )}
+              </dl>
+
+              {jogo.descricao?.trim() && (
+                <section className="loja-detalhe-descricao" aria-labelledby="descricao-jogo">
+                  <h2 id="descricao-jogo" className="h5">Sobre o jogo</h2>
+                  <p className="mb-0">{jogo.descricao}</p>
+                </section>
+              )}
+            </div>
+          </div>
         </article>
       )}
     </>

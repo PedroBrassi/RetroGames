@@ -1,19 +1,29 @@
 import { Link } from 'react-router-dom'
 import { formatarPreco } from '../lib/formato.js'
+import DisponibilidadeJogo from './DisponibilidadeJogo.jsx'
 
 export default function CardJogo({ jogo }) {
+  const subtitulo = [jogo.descricaoCondicaoJogo, ...jogo.generos].filter(Boolean).join(' · ')
+
   return (
-    <article className="card h-100">
-      <div className="card-body d-flex flex-column">
-        <p className="text-body-secondary small mb-1">{jogo.nomePlataforma} · {jogo.anoLancamento}</p>
-        <h2 className="card-title h5">{jogo.nome}</h2>
-        <p className="mb-1">{jogo.descricaoCondicaoJogo}</p>
-        {jogo.generos.length > 0 && <p className="text-body-secondary">{jogo.generos.join(', ')}</p>}
-        <p className="mb-3 mt-auto">
-          <strong>{formatarPreco(jogo.preco)}</strong>
-          {jogo.estoque === 0 && <span className="ms-2 text-body-secondary">Esgotado</span>}
-        </p>
-        <Link to={'/jogos/' + jogo.id} className="btn btn-outline-primary align-self-start"
+    <article className="loja-card loja-card-jogo">
+      <div className="loja-card-jogo__faixa" aria-hidden="true" />
+      <div className="loja-card-jogo__cabecalho">
+        <div className="loja-metadados">
+          <span className="loja-etiqueta loja-etiqueta--roxa">{jogo.nomePlataforma}</span>
+          <span className="loja-texto-secundario loja-ano-tag">{jogo.anoLancamento}</span>
+        </div>
+        <h2>{jogo.nome}</h2>
+        {subtitulo && (
+          <div className="loja-texto-secundario loja-card-jogo__generos">{subtitulo}</div>
+        )}
+      </div>
+      <div className="loja-card-jogo__compra">
+        <div className="loja-preco-estoque">
+          <strong className="loja-preco">{formatarPreco(jogo.preco)}</strong>
+          <DisponibilidadeJogo estoque={jogo.estoque} />
+        </div>
+        <Link to={'/jogos/' + jogo.id} className="btn btn-outline-primary"
           aria-label={'Ver detalhes de ' + jogo.nome}>
           Ver detalhes
         </Link>

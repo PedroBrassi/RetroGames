@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { pedidoApi } from '../../api/servicos.js'
 import { obterMensagemErro } from '../../api/erros.js'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado.jsx'
+import SituacaoPedido from '../../components/SituacaoPedido.jsx'
 import { formatarPreco } from '../../lib/formato.js'
 
 const dataPedido = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
@@ -10,16 +11,22 @@ const dataPedido = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeSt
 export function ResumoPedido({ pedido }) {
   return (
     <>
-      <p className="mb-2">
-        <strong>{pedido.situacao}</strong>{' · '}
-        <time dateTime={pedido.data}>{dataPedido.format(new Date(pedido.data))}</time>
-      </p>
-      <ul className="mb-2">
+      <div className="loja-metadados mb-3">
+        <SituacaoPedido id={pedido.idSituacao} descricao={pedido.situacao} />
+        <time className="loja-texto-secundario" dateTime={pedido.data}>{dataPedido.format(new Date(pedido.data))}</time>
+      </div>
+      <ul className="loja-lista-pedido">
         {pedido.itens.map(item => (
-          <li key={item.idJogo}>{item.nomeJogo} · {item.quantidade} × {formatarPreco(item.valorUnitario)}</li>
+          <li key={item.idJogo}>
+            <span>{item.nomeJogo}</span>
+            <span className="loja-texto-secundario">{item.quantidade} × {formatarPreco(item.valorUnitario)}</span>
+          </li>
         ))}
       </ul>
-      <strong>Total {formatarPreco(pedido.total)}</strong>
+      <div className="loja-total-pedido">
+        <span>Total</span>
+        <strong className="loja-preco">{formatarPreco(pedido.total)}</strong>
+      </div>
     </>
   )
 }
@@ -48,7 +55,7 @@ export default function Pedidos({ aoSessaoExpirada, administrador = false }) {
   return (
     <section>
       {id && <Link to={administrador ? '/admin/pedidos' : '/meus-pedidos'}>Voltar aos pedidos</Link>}
-      <h1>{id ? 'Detalhe do pedido' : 'Meus pedidos'}</h1>
+      <h1 className="loja-titulo-pagina">{id ? 'Detalhe do pedido' : 'Meus pedidos'}</h1>
       {state?.compraConcluida && <p className="alert alert-success" role="status">Compra concluída.</p>}
       {!atual && <Carregando />}
       {atual?.mensagem && <MensagemErro mensagem={atual.mensagem}
@@ -57,8 +64,8 @@ export default function Pedidos({ aoSessaoExpirada, administrador = false }) {
       <div className="row g-3">
         {atual?.pedidos?.map(pedido => (
           <article className={id ? 'col-12' : 'col-12 col-md-6 col-lg-4'} key={pedido.id}>
-            <div className="card h-100 p-3">
-              <h2 className="h4">{id ? 'Pedido #' + pedido.id : (
+            <div className="loja-card loja-painel h-100">
+              <h2 className="h4 mb-3">{id ? 'Pedido #' + pedido.id : (
                 <Link to={'/meus-pedidos/' + pedido.id}>Pedido #{pedido.id}</Link>
               )}</h2>
               <ResumoPedido pedido={pedido} />
