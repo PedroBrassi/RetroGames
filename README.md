@@ -92,3 +92,4 @@ Para chamadas de escrita fora da loja, mantenha os cookies e obtenha o token em 
 - [Especificação técnica, endpoints, tabelas e rastreabilidade](docs/ESPECIFICACAO.md)
 - [Guia de estudos e simulado](docs/GUIA_DE_ESTUDOS.md)
 - [Checklist de validação para a entrega](docs/README-VALIDACAO.md)
+- [Documentação das aulas 1 a 8](docs/RetroGames-Aulas-01-a-08.md)
