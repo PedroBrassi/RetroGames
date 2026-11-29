@@ -26,7 +26,7 @@ builder.Services.AddScoped<IUsuarioAtualService, UsuarioAtualService>();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
 builder.Services
-    .AddControllers(opcoes =>
+    .AddControllersWithViews(opcoes =>
     {
         opcoes.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
         opcoes.Filters.Add<RespostaAntiforgeryFilter>();
