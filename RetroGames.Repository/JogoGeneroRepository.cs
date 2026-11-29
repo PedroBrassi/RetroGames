@@ -103,4 +103,13 @@ public sealed class JogoGeneroRepository : RepositoryBase, IJogoGeneroRepository
 
         return vinculos;
     }
+
+    public async Task<bool> PossuiJogosAsync(int idGenero)
+    {
+        const string sql = "SELECT 1 FROM tb_jogo_genero WHERE co_genero = @id LIMIT 1";
+        await using var conexao = await AbrirConexaoAsync();
+        await using var comando = CriarComando(conexao, sql);
+        AdicionarParametro(comando, "@id", idGenero);
+        return await comando.ExecuteScalarAsync() is not null;
+    }
 }

@@ -12,7 +12,7 @@ function lerId(valor) {
   return id > 0 && id <= 2147483647 ? id : null
 }
 
-export default function DetalheJogo() {
+export default function DetalheJogo({ usuario, carrinho }) {
   const { id: idDaRota } = useParams()
   const id = lerId(idDaRota)
   const [tentativa, definirTentativa] = useState(0)
@@ -61,6 +61,19 @@ export default function DetalheJogo() {
           <p className="mb-4">
             {jogo.estoque === 0 ? 'Esgotado' : jogo.estoque + ' em estoque'}
           </p>
+
+          {usuario?.perfil === 'Cliente' && (
+            <div className="d-flex flex-wrap gap-2 mb-4">
+              <button className="btn btn-primary" type="button"
+                disabled={!jogo.ativo || jogo.estoque < 1 || (carrinho.itens.find(item => item.idJogo === jogo.id)?.quantidade ?? 0) >= Math.min(10, jogo.estoque)}
+                onClick={() => carrinho.adicionar(jogo)}>Adicionar ao carrinho</button>
+              <Link className="btn btn-outline-primary" to="/carrinho">
+                Ver carrinho ({carrinho.itens.find(item => item.idJogo === jogo.id)?.quantidade ?? 0} deste jogo)
+              </Link>
+            </div>
+          )}
+          {!usuario && jogo.estoque > 0 && <Link className="btn btn-primary mb-4" to="/login"
+            state={{ voltar: '/jogos/' + id }}>Entre para comprar</Link>}
 
           <dl className="row">
             <dt className="col-sm-3">Plataforma</dt>

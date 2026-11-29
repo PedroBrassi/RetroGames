@@ -1,4 +1,4 @@
-import { api } from './api.js'
+import { api, renovarCsrf } from './api.js'
 
 async function obterDados(caminho, configuracao) {
   const { data: resposta } = await api.get(caminho, configuracao)
@@ -43,6 +43,9 @@ export const plataformaApi = {
 }
 
 export const generoApi = {
+  inserir: (dados) => api.post('/Genero', dados),
+  alterar: (id, dados) => api.put('/Genero/' + encodeURIComponent(id), dados),
+  excluir: (id) => api.delete('/Genero/' + encodeURIComponent(id)),
   listar: (signal) => obterDados('/Genero', { signal }),
 }
 
@@ -51,14 +54,34 @@ export const condicaoJogoApi = {
 }
 
 export const autenticacaoApi = {
+  async cadastrar(dados) {
+    const { data: resposta } = await api.post('/Autenticacao/cadastrar', dados)
+    void renovarCsrf().catch(() => {})
+    return resposta.data
+  },
+
   eu: (signal) => obterDados('/Autenticacao/eu', { signal }),
 
   async login(credenciais) {
     const { data: resposta } = await api.post('/Autenticacao/login', credenciais)
+    void renovarCsrf().catch(() => {})
     return resposta.data
   },
 
   async logout() {
     await api.post('/Autenticacao/logout')
+    void renovarCsrf().catch(() => {})
+  },
+}
+
+export const pedidoApi = {
+  meus: (signal) => obterDados('/Pedido/meus', { signal }),
+  detalhar: (id, signal) => obterDados('/Pedido/' + encodeURIComponent(id), { signal }),
+  listar: (idSituacao, signal) => obterDados('/Pedido', { signal, params: { idSituacao: idSituacao || undefined } }),
+  situacoes: (signal) => obterDados('/SituacaoPedido', { signal }),
+  alterarSituacao: (id, idSituacao) => api.put('/Pedido/' + encodeURIComponent(id) + '/situacao', { idSituacao }),
+  async finalizar(itens) {
+    const { data: resposta } = await api.post('/Pedido', { itens })
+    return resposta.data
   },
 }

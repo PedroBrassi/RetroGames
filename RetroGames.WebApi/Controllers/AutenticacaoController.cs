@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -22,6 +23,21 @@ public sealed class AutenticacaoController : ControllerBase
     }
 
     [AllowAnonymous]
+    [HttpGet("csrf")]
+    public ActionResult<RetroGamesResponseApiModel> Csrf([FromServices] IAntiforgery antiforgery)
+    {
+        var tokens = antiforgery.GetAndStoreTokens(HttpContext);
+        Response.Cookies.Append("XSRF-TOKEN", tokens.RequestToken!, new CookieOptions
+        {
+            HttpOnly = false,
+            SameSite = SameSiteMode.Strict,
+            Secure = Request.IsHttps,
+            Path = "/"
+        });
+        return Ok(new RetroGamesResponseApiModel());
+    }
+
+    [AllowAnonymous]
     [HttpPost("login")]
     public async Task<ActionResult<RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>>>
         Login([FromBody] LoginRequestApiModel request)
@@ -40,6 +56,7 @@ public sealed class AutenticacaoController : ControllerBase
         await HttpContext.SignInAsync(
             CookieAuthenticationDefaults.AuthenticationScheme,
             dados.ParaClaimsPrincipal());
+        Response.Cookies.Delete("XSRF-TOKEN", new CookieOptions { Path = "/" });
 
         return Ok(new RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>
         {
@@ -52,6 +69,7 @@ public sealed class AutenticacaoController : ControllerBase
     public async Task<ActionResult<RetroGamesResponseApiModel>> Logout()
     {
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        Response.Cookies.Delete("XSRF-TOKEN", new CookieOptions { Path = "/" });
 
         return Ok(new RetroGamesResponseApiModel
         {
@@ -76,6 +94,23 @@ public sealed class AutenticacaoController : ControllerBase
         {
             ResponseCode = ResponseCodes.SUCESSO,
             Data = new UsuarioLogadoResponseApiModel(id.Value, nome, email, perfil)
+        });
+    }
+
+    [AllowAnonymous]
+    [HttpPost("cadastrar")]
+    public async Task<ActionResult<RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>>>
+        CadastrarCliente([FromBody] CadastrarClienteRequestApiModel request)
+    {
+        var cliente = await _servico.CadastrarClienteAsync(request.Nome, request.Email, request.Senha);
+        var dados = cliente.ParaResponseLogado();
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme, dados.ParaClaimsPrincipal());
+        Response.Cookies.Delete("XSRF-TOKEN", new CookieOptions { Path = "/" });
+        return StatusCode(StatusCodes.Status201Created, new RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>
+        {
+            ResponseCode = ResponseCodes.SUCESSO,
+            Data = dados
         });
     }
 }

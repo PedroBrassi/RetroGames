@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { autenticacaoApi } from '../../api/servicos.js'
 import { obterMensagemErro } from '../../api/erros.js'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado.jsx'
 
 export default function Login({ usuario, verificandoSessao, aoEntrar }) {
+  const local = useLocation()
   const [enviando, definirEnviando] = useState(false)
   const [mensagem, definirMensagem] = useState(null)
 
@@ -29,11 +30,11 @@ export default function Login({ usuario, verificandoSessao, aoEntrar }) {
     }
   }
 
-  if (usuario) return <Navigate to="/" replace />
+  if (usuario) return <Navigate to={local.state?.voltar ?? "/"} replace />
   if (verificandoSessao) return <Carregando mensagem="Verificando sessão..." />
 
   return (
-    <section className="mx-auto" style={{ maxWidth: '26rem' }}>
+    <section className="form-conta card p-4 mx-auto">
       <h1 className="mb-3">Entrar</h1>
       {mensagem && <MensagemErro mensagem={mensagem} />}
       <form onSubmit={entrar}>
@@ -50,6 +51,7 @@ export default function Login({ usuario, verificandoSessao, aoEntrar }) {
         <button className="btn btn-primary" type="submit" disabled={enviando}>
           {enviando ? 'Entrando...' : 'Entrar'}
         </button>
+        <Link className="btn btn-link" to="/cadastro" state={local.state}>Criar conta</Link>
       </form>
     </section>
   )

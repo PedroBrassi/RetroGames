@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 import { obterMensagemErro } from '../api/erros.js'
 import { MensagemErro } from './MensagensEstado.jsx'
 
-export default function Layout({ usuario, verificandoSessao, aoSair }) {
+export default function Layout({ usuario, verificandoSessao, aoSair, quantidadeCarrinho }) {
   const [menuAberto, definirMenuAberto] = useState(false)
 
   const [saindo, definirSaindo] = useState(false)
@@ -26,10 +26,10 @@ export default function Layout({ usuario, verificandoSessao, aoSair }) {
 
   return (
     <div className="d-flex flex-column min-vh-100">
-      <header className="border-bottom">
+      <header className="border-bottom loja-cabecalho">
         <nav className="navbar navbar-expand-md" aria-label="Navegação principal">
           <div className="container">
-            <Link className="navbar-brand" to="/" onClick={() => definirMenuAberto(false)}>
+            <Link className="navbar-brand loja-marca" to="/" onClick={() => definirMenuAberto(false)}>
               RetroGames
             </Link>
             <button
@@ -52,6 +52,16 @@ export default function Layout({ usuario, verificandoSessao, aoSair }) {
                 >
                   Catálogo
                 </NavLink>
+                {usuario?.perfil === 'Cliente' && (
+                  <>
+                    <NavLink className="nav-link" to="/carrinho" onClick={() => definirMenuAberto(false)}>
+                      Carrinho ({quantidadeCarrinho})
+                    </NavLink>
+                    <NavLink className="nav-link" to="/meus-pedidos" onClick={() => definirMenuAberto(false)}>
+                      Meus pedidos
+                    </NavLink>
+                  </>
+                )}
                 {usuario?.perfil === 'Administrador' && (
                   <NavLink
                     to="/admin"

@@ -21,6 +21,9 @@ public static class InjecaoDependenciaConfig
         servicos.AddScoped<IGeneroRepository, GeneroRepository>();
         servicos.AddScoped<ICondicaoJogoRepository, CondicaoJogoRepository>();
         servicos.AddScoped<IUsuarioRepository, UsuarioRepository>();
+        servicos.AddScoped<IPedidoRepository, PedidoRepository>();
+        servicos.AddScoped<IItemPedidoRepository, ItemPedidoRepository>();
+        servicos.AddScoped<ISituacaoPedidoRepository, SituacaoPedidoRepository>();
         servicos.AddScoped<IRepositorySet, RepositorySet>();
 
         return servicos;
@@ -36,6 +39,8 @@ public static class InjecaoDependenciaConfig
         servicos.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
         servicos.AddScoped<IAutenticacaoService, AutenticacaoService>();
 
+        servicos.AddScoped<IPedidoService, PedidoService>();
+        servicos.AddScoped<ISituacaoPedidoService, SituacaoPedidoService>();
         return servicos;
     }
 }

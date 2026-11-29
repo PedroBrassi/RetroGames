@@ -1,0 +1,53 @@
+:root {
+  --bs-primary: #5941a9;
+  --bs-link-color-rgb: 74, 49, 145;
+  --bs-body-bg: #fbfaf7;
+  --bs-body-color: #252039;
+}
+
+.loja-cabecalho {
+  background: #eee8fa;
+}
+
+.loja-marca {
+  color: #312054;
+  font-weight: 850;
+  letter-spacing: -0.055em;
+}
+
+.loja-marca::before {
+  content: '';
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  margin-right: .4em;
+  border: .22em solid #5941a9;
+  border-radius: .18em;
+  vertical-align: -.02em;
+}
+
+h1, h2 {
+  letter-spacing: -.035em;
+}
+
+.btn-primary {
+  --bs-btn-bg: #5941a9;
+  --bs-btn-border-color: #5941a9;
+  --bs-btn-hover-bg: #453283;
+  --bs-btn-hover-border-color: #453283;
+  --bs-btn-active-bg: #3a286f;
+  --bs-btn-active-border-color: #3a286f;
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-bg: #5941a9;
+}
+
+.form-conta {
+  max-width: 28rem;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #453283;
+  outline-offset: 3px;
+}

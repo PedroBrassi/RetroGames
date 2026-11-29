@@ -71,4 +71,29 @@ public sealed class AutenticacaoService : IAutenticacaoService
             }
         }
     }
+
+    public async Task<Usuario> CadastrarClienteAsync(string nome, string email, string senha)
+    {
+        var cliente = new Usuario
+        {
+            Nome = nome.Trim(),
+            Email = email.Trim(),
+            Ativo = true,
+            IdPerfil = PerfilIds.Cliente
+        };
+
+        if (await _repositorios.Usuario.BuscarPorEmailAsync(cliente.Email) is not null)
+            throw new BusinessRuleException(BusinessErrors.EMAIL_JA_CADASTRADO);
+
+        cliente.SenhaHash = _passwordHasher.HashPassword(cliente, senha);
+        try
+        {
+            cliente.Id = await _repositorios.Usuario.InserirAsync(cliente);
+            return cliente;
+        }
+        catch (RegistroDuplicadoException)
+        {
+            throw new BusinessRuleException(BusinessErrors.EMAIL_JA_CADASTRADO);
+        }
+    }
 }

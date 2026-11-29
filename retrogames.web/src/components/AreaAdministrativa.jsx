@@ -20,6 +20,8 @@ export default function AreaAdministrativa({ usuario, verificandoSessao }) {
       <nav aria-label="Administração" className="nav nav-pills gap-2 mb-4">
         <NavLink className="nav-link" to="/admin/plataformas">Plataformas</NavLink>
         <NavLink className="nav-link" to="/admin/jogos">Jogos</NavLink>
+        <NavLink className="nav-link" to="/admin/pedidos">Pedidos</NavLink>
+        <NavLink className="nav-link" to="/admin/generos">Gêneros</NavLink>
       </nav>
       <Outlet />
     </>

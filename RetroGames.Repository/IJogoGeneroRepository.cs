@@ -8,4 +8,6 @@ public interface IJogoGeneroRepository
     Task<IReadOnlyList<JogoGenero>> ListarPorJogosAsync(IReadOnlyCollection<int> idsJogos);
     Task InserirAsync(int idJogo, IReadOnlyCollection<int> idsGeneros);
     Task RemoverPorJogoAsync(int idJogo);
+
+    Task<bool> PossuiJogosAsync(int idGenero);
 }

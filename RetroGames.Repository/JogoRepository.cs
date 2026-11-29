@@ -187,4 +187,24 @@ public sealed class JogoRepository : RepositoryBase, IJogoRepository
             IdCondicaoJogo = leitor.GetInt32("co_condicao_jogo")
         };
     }
+
+    public async Task<Jogo?> BuscarParaCompraAsync(int id)
+    {
+        var sql = $"SELECT {Colunas} FROM tb_jogo WHERE co_seq_jogo = @id FOR UPDATE";
+        await using var conexao = await AbrirConexaoAsync();
+        await using var comando = CriarComando(conexao, sql);
+        AdicionarParametro(comando, "@id", id);
+        await using var leitor = await comando.ExecuteReaderAsync();
+        return await leitor.ReadAsync() ? Mapear(leitor) : null;
+    }
+
+    public async Task BaixarEstoqueAsync(int id, int quantidade)
+    {
+        const string sql = "UPDATE tb_jogo SET qt_estoque = qt_estoque - @quantidade WHERE co_seq_jogo = @id";
+        await using var conexao = await AbrirConexaoAsync();
+        await using var comando = CriarComando(conexao, sql);
+        AdicionarParametro(comando, "@id", id);
+        AdicionarParametro(comando, "@quantidade", quantidade);
+        await comando.ExecuteNonQueryAsync();
+    }
 }
