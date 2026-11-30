@@ -49,7 +49,9 @@ npm --prefix retrogames.web run build
 
 - [x] C07 concluída, conforme confirmação de Pedro na revisão da sprint.
 - [x] [C08 — Gêneros](https://github.com/PedroBrassi/RetroGames/issues/8#issuecomment-7264783141) concluída, com validação registrada por Wagner.
-- [ ] Administração da Aula 8 e responsividade conferidas.
+- [x] A prévia estática do catálogo com três jogos de exemplo foi conferida no Edge em 360 px e 1366 px. Os cards e o campo de busca couberam nas duas larguras. A checagem de layout usou as fontes de fallback.
+- [ ] Na loja com a API ativa, conferir a manutenção de uma plataforma e de um jogo de teste na administração da Aula 8.
+- [ ] Na loja com a API ativa, conferir menu, carrinho, detalhe e tabela de pedidos em 360 px e 1366 px, incluindo a navegação pelo catálogo.
 - [ ] Quadro da sprint atualizado e acesso do professor ao quadro e ao GitHub conferido.
 
 Registrem no quadro o cenário, o resultado e o commit testado. Se houver falha, anotem a rota, o status HTTP e o código da resposta. Usem contas de teste e ocultem senhas e cookies das capturas.
