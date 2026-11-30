@@ -35,7 +35,8 @@ npm --prefix retrogames.web run build
 | C06 | Abrir o detalhe do pedido como dono. Em outra conta de cliente, abrir o mesmo endereço de detalhe. | O dono vê data, situação, itens e total. A outra conta recebe acesso negado, com 403 e código 113. |
 
 - [x] [C04 — Checkout](https://github.com/PedroBrassi/RetroGames/issues/4) e [C06 — Detalhe do pedido](https://github.com/PedroBrassi/RetroGames/issues/6) concluídas, com evidências de API, interface e testes.
-- [ ] Registrar o aceite de C01, C02, C03 e C05.
+- [x] C01 e C02 concluídas, conforme confirmação de Pedro na revisão da sprint.
+- [x] [C03 — Carrinho](https://github.com/PedroBrassi/RetroGames/issues/3#issuecomment-7265059369) e [C05 — Meus pedidos](https://github.com/PedroBrassi/RetroGames/issues/5#issuecomment-7264818892) concluídas, com validação registrada por Wagner.
 
 ## Administração, regressão e apresentação
 
@@ -46,7 +47,8 @@ npm --prefix retrogames.web run build
 | **Aula 8** · Confirmar com o usuário administrador que as telas de plataformas e jogos abrem e que ainda é possível atualizar um registro de teste. | As operações administrativas continuam funcionando após a alteração do antiforgery. |
 | **Responsividade** · Conferir menu, carrinho, detalhe e tabela de pedidos em **360 px** e **1366 px**. | O menu abre e fecha, os controles ficam acessíveis e a tabela permite rolagem horizontal quando necessário. |
 
-- [ ] C07 e C08 conferidos.
+- [x] C07 concluída, conforme confirmação de Pedro na revisão da sprint.
+- [x] [C08 — Gêneros](https://github.com/PedroBrassi/RetroGames/issues/8#issuecomment-7264783141) concluída, com validação registrada por Wagner.
 - [ ] Administração da Aula 8 e responsividade conferidas.
 - [ ] Quadro da sprint atualizado e acesso do professor ao quadro e ao GitHub conferido.
 
