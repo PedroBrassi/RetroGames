@@ -171,6 +171,24 @@ h1, h2, .h4, .h5 {
   overflow-wrap: anywhere;
 }
 
+.loja-hero-banner {
+  background-image: linear-gradient(90deg, #141226e6, #14122666 58%, transparent 80%),
+    url('/Images/banner.png');
+  /* A ampliação recorta as bordas brancas do arquivo original. */
+  background-size: 100% 100%, 104% 216%;
+  background-position: center, center 52%;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 767.98px) {
+  .loja-hero-banner {
+    background-image: linear-gradient(90deg, #141226f2, #141226ab 60%, #14122633),
+      url('/Images/banner.png');
+    background-size: 100% 100%, 250% 216%;
+    background-position: center, right 52%;
+  }
+}
+
 .loja-hero-kicker {
   display: inline-flex;
   align-items: center;
