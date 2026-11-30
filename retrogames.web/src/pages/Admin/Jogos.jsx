@@ -9,6 +9,7 @@ import { formatarPreco } from '../../lib/formato.js'
 export default function Jogos({ aoSessaoExpirada }) {
   const { state } = useLocation()
   const [pagina, definirPagina] = useState(1)
+  const [busca, definirBusca] = useState('')
   const [tentativa, definirTentativa] = useState(0)
   const [lista, definirLista] = useState({ dados: null, erro: null })
   const [confirmacao, definirConfirmacao] = useState(null)
@@ -20,7 +21,8 @@ export default function Jogos({ aoSessaoExpirada }) {
     const controle = new AbortController()
     definirLista({ dados: null, erro: null })
 
-    jogoApi.listar({ pagina, tamanhoPagina: 12, incluirInativos: true }, controle.signal)
+    // A API filtra e pagina a lista, incluindo os jogos inativos.
+    jogoApi.listar({ busca: busca || undefined, pagina, tamanhoPagina: 12, incluirInativos: true }, controle.signal)
       .then((dados) => {
         if (!controle.signal.aborted) definirLista({ dados, erro: null })
       })
@@ -29,7 +31,15 @@ export default function Jogos({ aoSessaoExpirada }) {
       })
 
     return () => controle.abort()
-  }, [pagina, tentativa])
+  }, [busca, pagina, tentativa])
+
+  function pesquisar(evento) {
+    evento.preventDefault()
+    const campos = new FormData(evento.currentTarget)
+    definirBusca(String(campos.get('busca') ?? '').trim())
+    // Uma busca pode ter menos páginas que a lista anterior.
+    definirPagina(1)
+  }
 
   function atualizarLista() {
     definirTentativa((valor) => valor + 1)
@@ -62,6 +72,16 @@ export default function Jogos({ aoSessaoExpirada }) {
         <Link className="btn btn-primary" to="/admin/jogos/novo">Novo jogo</Link>
       </div>
 
+      <form className="loja-card loja-painel loja-filtros" onSubmit={pesquisar} role="search"
+        aria-label="Buscar jogos na administração">
+        <label className="form-label" htmlFor="busca-jogo-admin">Buscar por nome</label>
+        <div className="d-flex gap-2">
+          <input id="busca-jogo-admin" name="busca" className="form-control" type="search"
+            placeholder="Nome do jogo" />
+          <button className="btn btn-primary flex-shrink-0 text-nowrap" type="submit">Buscar</button>
+        </div>
+      </form>
+
       {aviso && <p className="alert alert-success" role="status">{aviso}</p>}
       {erroGravacao && <MensagemErro mensagem={erroGravacao} />}
       {confirmacao && (
@@ -81,7 +101,9 @@ export default function Jogos({ aoSessaoExpirada }) {
 
       {lista.erro && <MensagemErro mensagem={lista.erro} aoTentarNovamente={atualizarLista} />}
       {!lista.dados && !lista.erro && <Carregando mensagem="Carregando jogos..." />}
-      {lista.dados?.itens.length === 0 && <EstadoVazio mensagem="Nenhum jogo cadastrado." />}
+      {lista.dados?.itens.length === 0 && (
+        <EstadoVazio mensagem={busca ? 'Nenhum jogo encontrado para esta busca.' : 'Nenhum jogo cadastrado.'} />
+      )}
       {lista.dados?.itens.length > 0 && (
         <div className="table-responsive">
           <table className="table align-middle">
