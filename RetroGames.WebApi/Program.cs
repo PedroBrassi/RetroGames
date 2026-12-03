@@ -2,6 +2,7 @@ using RetroGames.WebApi.Configuration;
 using RetroGames.WebApi.Middlewares;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.HttpOverrides;
 using RetroGames.WebApi.Filters;
 using RetroGames.Services;
 using RetroGames.WebApi.Services;
@@ -9,6 +10,17 @@ using RetroGames.WebApi.Services;
 DotNetEnv.Env.TraversePath().Load();
 
 var builder = WebApplication.CreateBuilder(args);
+
+var usarProxyRailway = builder.Configuration.GetValue<bool>("Railway:UsarProxy");
+if (usarProxyRailway)
+{
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders = ForwardedHeaders.XForwardedProto;
+        options.KnownIPNetworks.Clear();
+        options.KnownProxies.Clear();
+    });
+}
 
 var connectionString = builder.Configuration.GetConnectionString("Default");
 if (string.IsNullOrWhiteSpace(connectionString))
@@ -57,6 +69,11 @@ builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
+if (usarProxyRailway)
+{
+    app.UseForwardedHeaders();
+}
+
 await using (var escopo = app.Services.CreateAsyncScope())
 {
     var autenticacao = escopo.ServiceProvider
@@ -78,8 +95,16 @@ if (app.Environment.IsDevelopment())
     });
 }
 
+app.UseStaticFiles();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
+app.MapFallback("/api/{**path}", () => Results.NotFound())
+    .AllowAnonymous();
+
+app.MapFallbackToFile("index.html")
+    .AllowAnonymous();
 
 app.Run();
