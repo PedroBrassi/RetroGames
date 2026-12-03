@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { autenticacaoApi } from '../../api/servicos.js'
 import { obterMensagemErro } from '../../api/erros.js'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado.jsx'
+import './login.css'
 
 export default function Login({ usuario, verificandoSessao, aoEntrar }) {
   const local = useLocation()
@@ -34,8 +35,15 @@ export default function Login({ usuario, verificandoSessao, aoEntrar }) {
   if (verificandoSessao) return <Carregando mensagem="Verificando sessão..." />
 
   return (
-    <section className="form-conta card p-4 mx-auto">
-      <h1 className="mb-3">Entrar</h1>
+    <section className="pagina-login form-conta card p-4" aria-labelledby="titulo-login">
+      <div className="pagina-login__decoracao" aria-hidden="true">
+        <span className="pagina-login__sprite pagina-login__invasor" />
+        <span className="pagina-login__sprite pagina-login__mordedor" />
+        <span className="pagina-login__sprite pagina-login__fantasma-vermelho" />
+        <span className="pagina-login__sprite pagina-login__fantasma-azul" />
+        <span className="pagina-login__sprite pagina-login__controle" />
+      </div>
+      <h1 id="titulo-login" className="mb-3">Entrar</h1>
       {mensagem && <MensagemErro mensagem={mensagem} />}
       <form onSubmit={entrar}>
         <div className="mb-3">

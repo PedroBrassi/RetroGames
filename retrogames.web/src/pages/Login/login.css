@@ -1,0 +1,71 @@
+/* Centraliza apenas o login na área entre o cabeçalho e o rodapé. */
+main:has(> .pagina-login) {
+  display: grid;
+  place-items: center;
+}
+
+.pagina-login {
+  position: relative;
+  width: 100%;
+  border-color: var(--rg-border);
+  border-radius: 0.875rem;
+  box-shadow: var(--rg-shadow-soft);
+}
+
+.pagina-login__decoracao {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .pagina-login {
+    margin-block: 3.5rem;
+  }
+
+  .pagina-login__decoracao {
+    display: block;
+    pointer-events: none;
+  }
+
+  /* Os sprites ficam nos cantos e nas laterais, fora da área dos campos. */
+  .pagina-login__sprite {
+    position: absolute;
+    width: 3rem;
+    aspect-ratio: 1;
+    background: center / contain no-repeat;
+  }
+
+  .pagina-login__invasor {
+    bottom: calc(100% - 0.4rem);
+    left: -0.65rem;
+    width: 3.4rem;
+    transform: rotate(-12deg);
+    background-image: url('./imagens/invasor.png');
+  }
+
+  .pagina-login__mordedor {
+    top: 35%;
+    right: calc(100% + 1.25rem);
+    background-image: url('./imagens/mordedor.png');
+  }
+
+  .pagina-login__fantasma-vermelho {
+    top: calc(35% + 3.5rem);
+    right: calc(100% + 2.25rem);
+    background-image: url('./imagens/fantasma-vermelho.png');
+  }
+
+  .pagina-login__fantasma-azul {
+    top: 42%;
+    left: calc(100% + 1.55rem);
+    background-image: url('./imagens/fantasma-azul.png');
+  }
+
+  .pagina-login__controle {
+    top: calc(100% - 0.35rem);
+    right: -0.7rem;
+    width: 5rem;
+    aspect-ratio: 156 / 87;
+    transform: rotate(11deg);
+    background-image: url('./imagens/controle.png');
+  }
+}
